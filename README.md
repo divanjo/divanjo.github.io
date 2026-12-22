@@ -5,6 +5,7 @@
 ## Где меня найти
 
 - [Telegram](https://t.me/divan_jager)
+- [Discord](https://discord.com/users/1118878165633335328)
 - [YouTube](https://youtube.com/@divan_jager)
 - [TikTok](https://www.tiktok.com/@divan_jager)
 - [Instagram](https://www.instagram.com/divan_jager)
@@ -26,4 +27,3 @@
 ```js
 ["Название", "подпись", "https://ссылка"],
 ```
-Сама ссылка – https://divanjo.github.io
