@@ -19,7 +19,7 @@
   h1 { font:700 28px ui-monospace,monospace; }
   .tag { color:var(--accent); font-family:ui-monospace,monospace; margin:4px 0 12px; }
   .bio { color:var(--muted); }
-  h2 { text-align:left; font:600 13px ui-monospace,monospace; color:var(--muted); margin:28px 0 10px; }
+  h2 { text-align:left; font:800 20px ui-monospace,monospace; color:var(--text); margin:28px 0 10px; }
   a.link { display:flex; justify-content:space-between; gap:12px; padding:14px 16px; margin-bottom:10px;
            background:var(--card); border:1px solid var(--line); border-radius:12px;
            color:inherit; text-decoration:none; transition:transform .15s, border-color .15s; }
@@ -43,7 +43,7 @@
 const SITE = {
   name: "divan_jager",
   tag: "все мои соцсети",
-  bio: "Привет! Здесь всё, где меня можно найти.",
+  bio: "God's in His heaven, all's right with the world",
   avatar: "avatar.jpg",  // файл рядом с index.html
   sections: [
     { title: "связь", links: [
@@ -74,7 +74,7 @@ if (SITE.avatar) $("avatar").style.backgroundImage = `url("${SITE.avatar}")`;
 else $("avatar").textContent = SITE.name[0].toUpperCase();
 
 for (const section of SITE.sections) {
-  $("links").append(el("h2", "## " + section.title));
+  $("links").append(el("h2", section.title));
   for (const [label, handle, url] of section.links) {
     const a = el("a", "");
     a.className = "link";
