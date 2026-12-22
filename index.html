@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мои ссылки</title>
+<meta name="description" content="Все мои социальные сети в одном месте">
+<style>
+  :root { --bg:#f4f2ee; --card:#fff; --text:#171614; --muted:#6f6b64; --line:#e2ded6; --accent:#c2521b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141311; --card:#1d1c19; --text:#f1eee8; --muted:#9b968d; --line:#302e2a; --accent:#ff8a4c; }
+  }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--text); font:16px/1.5 system-ui,sans-serif; padding:40px 16px; }
+  main { max-width:440px; margin:0 auto; text-align:center; }
+  .avatar { width:112px; height:112px; border-radius:50%; border:2px solid var(--accent);
+            display:grid; place-items:center; margin:0 auto 16px; font-size:40px;
+            background:var(--card) center/cover; }
+  h1 { font:700 28px ui-monospace,monospace; }
+  .tag { color:var(--accent); font-family:ui-monospace,monospace; margin:4px 0 12px; }
+  .bio { color:var(--muted); }
+  h2 { text-align:left; font:600 13px ui-monospace,monospace; color:var(--muted); margin:28px 0 10px; }
+  a.link { display:flex; justify-content:space-between; gap:12px; padding:14px 16px; margin-bottom:10px;
+           background:var(--card); border:1px solid var(--line); border-radius:12px;
+           color:inherit; text-decoration:none; transition:transform .15s, border-color .15s; }
+  a.link:hover, a.link:focus-visible { border-color:var(--accent); transform:translateY(-2px); }
+  a.link span { color:var(--muted); overflow-wrap:anywhere; }
+  footer { margin-top:32px; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="avatar" id="avatar"></div>
+  <h1 id="name"></h1>
+  <p class="tag" id="tag"></p>
+  <p class="bio" id="bio"></p>
+  <div id="links"></div>
+  <footer id="footer"></footer>
+</main>
+
+<script>
+// ===== МЕНЯЙТЕ ТОЛЬКО ЭТОТ БЛОК =====
+const SITE = {
+  name: "divan_jager",
+  tag: "все мои соцсети",
+  bio: "Привет! Здесь всё, где меня можно найти.",
+  avatar: "avatar.jpg",  // файл рядом с index.html
+  sections: [
+    { title: "связь", links: [
+      ["Telegram", "@divan_jager", "https://t.me/divan_jager"],
+      ["Почта", "divan_jager@icloud.com", "mailto:divan_jager@icloud.com"],
+    ]},
+    { title: "соцсети и профили", links: [
+      ["YouTube", "@divan_jager", "https://youtube.com/@divan_jager"],
+      ["TikTok", "@divan_jager", "https://www.tiktok.com/@divan_jager"],
+      ["Instagram", "@divan_jager", "https://www.instagram.com/divan_jager"],
+      ["Pinterest", "открыть", "https://pin.it/6CWuKEFPG"],
+      ["VK", "divan_jager", "https://vk.ru/divan_jager"],
+      ["Steam", "divan_jager", "https://steamcommunity.com/id/divan_jager/"],
+      ["GitHub", "divanjo", "https://github.com/divanjo"],
+    ]},
+  ],
+};
+// ======================================
+
+const $ = id => document.getElementById(id);
+const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+
+document.title = SITE.name + " — ссылки";
+$("name").textContent = SITE.name;
+$("tag").textContent = SITE.tag;
+$("bio").textContent = SITE.bio;
+if (SITE.avatar) $("avatar").style.backgroundImage = `url("${SITE.avatar}")`;
+else $("avatar").textContent = SITE.name[0].toUpperCase();
+
+for (const section of SITE.sections) {
+  $("links").append(el("h2", "## " + section.title));
+  for (const [label, handle, url] of section.links) {
+    const a = el("a", "");
+    a.className = "link";
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.append(el("b", label), el("span", handle));
+    $("links").append(a);
+  }
+}
+$("footer").textContent = "© " + new Date().getFullYear() + " " + SITE.name;
+</script>
+</body>
+</html>
